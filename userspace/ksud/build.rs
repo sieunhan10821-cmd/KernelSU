@@ -8,6 +8,7 @@ use std::process::Command;
 const BOOTSTRAP_SOURCE: &str = "src/lkm_image_bootstrap.S";
 const BOOTSTRAP_OBJECT: &str = "lkm_image_bootstrap.o";
 const PREPARED_BOOTSTRAP_OBJECT: &str = ".lkm_image_bootstrap.o";
+const VERSION_NAME: &str = "v3.3.3";
 
 fn get_git_version() -> Result<(u32, String), std::io::Error> {
     let output = Command::new("git")
@@ -22,14 +23,7 @@ fn get_git_version() -> Result<(u32, String), std::io::Error> {
         .map_err(|_| std::io::Error::other("Failed to parse git count"))?;
     let version_code = 30000 + version_code;
 
-    let version_name = String::from_utf8(
-        Command::new("git")
-            .args(["describe", "--tags", "--always"])
-            .output()?
-            .stdout,
-    )
-    .map_err(|_| std::io::Error::other("Failed to read git describe stdout"))?;
-    let version_name = version_name.trim_start_matches('v').to_string();
+    let version_name = VERSION_NAME.trim_start_matches('v').to_string();
     Ok((version_code, version_name))
 }
 
