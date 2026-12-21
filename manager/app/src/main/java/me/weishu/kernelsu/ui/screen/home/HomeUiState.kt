@@ -43,14 +43,8 @@ data class HomeUiState(
     val canInstallKernelUpdate: Boolean
         get() = lkmMode == true && !isLateLoadMode
 
-    val showCustomLkmBadge: Boolean
-        get() = lkmMode == true && !isLkmBundled
-
     val showRootWarning: Boolean
         get() = ksuVersion != null && !isRootAvailable
-
-    val showManagerPrBuildWarning: Boolean
-        get() = isManager && isManagerPrBuild
 
     val showKernelPrBuildWarning: Boolean
         get() = isManager && !isManagerPrBuild && isKernelPrBuild
